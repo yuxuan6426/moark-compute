@@ -1,42 +1,53 @@
----
-name: moark-compute
-description: "模力方舟（Moark）无浏览器按量 GPU 容器调度。通过环境变量 MOARK_API_KEY 查询算力规格与镜像、创建临时容器、SSH 执行与 SFTP 校验回传，完成后自动关机销毁。"
----
+# moark-compute
 
-# 模力方舟按量 GPU 容器调度 Skill
+[English](README.en.md) · [产品与用法](https://yuxuan6426.github.io/moark-compute/) · [技能入口](SKILL.md) · [配套主仓](https://github.com/yuxuan6426/wish-llm-train)
 
-支持 Windows / Linux / macOS，本地仅需 `requests` 与 `paramiko`。
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/cover-zh-dark.svg">
+  <img src="docs/assets/cover-zh-light.svg" width="100%" alt="moark-compute · 模力方舟 GPU 容器自动化技能">
+</picture>
 
-## 环境准备
+## 无浏览器拉起模力方舟沐曦 GPU，训完即毁不担心忘关机
+
+模力方舟经常发放临期 GPU 代金券，但按小时计费的 GPU 容器最怕两点：反复进控制台点选镜像建机，以及半夜跑完忘了关机把余额扣干。`moark-compute` 用 `MOARK_API_KEY` 把「默认选沐曦 C550 16GB 建机 → 加密保存临时 SSH 密码 → SFTP 上传脚本跑完微调 → 拉回 LoRA 权重 → 立即删除容器并核验 `instances: 0`」做成可跨平台复用的单文件 CLI 与 AI Agent 技能。
+
+**查看交互演示与实测数据**：访问 [独立产品页](https://yuxuan6426.github.io/moark-compute/) 了解容器生命周期与安全细节；用它跑完的 4 份 Qwen2.5-0.5B/1.5B LoRA 实训权重（总计仅消耗约 1.42 元代金券）已开源在 [wish-llm-train](https://github.com/yuxuan6426/wish-llm-train)。
+
+<details><summary>展开一句话 AI Agent 接入提示词与本机命令</summary>
+
+> 请把 `https://github.com/yuxuan6426/moark-compute.git` 克隆到我的固定目录（Windows 用 `D:\skills\moark-compute`，macOS/Linux 用 `~/skills/moark-compute`），阅读 `SKILL.md` 后安装 `requirements.txt` 依赖，并运行 `python moark.py list` 核验 `MOARK_API_KEY` 与当前运行实例数；切勿把 API Key 写入任何文件，也不要在未授权时直接开机计费。
 
 ```bash
+git clone https://github.com/yuxuan6426/moark-compute.git ~/skills/moark-compute
+cd ~/skills/moark-compute
 pip install -r requirements.txt
+python moark.py list
 ```
 
-在 [模力方舟访问令牌页](https://moark.com/docs/openapi/v1) 创建含算力权限的密钥并写入环境变量 `MOARK_API_KEY`。
+</details>
 
-## 常用命令
+## 运行机制
 
-```bash
-# 1. 只读查询实时算力型号、镜像与当前活跃实例
-python -B -X utf8 moark.py specs
-python -B -X utf8 moark.py images --zone metax --model 25
-python -B -X utf8 moark.py list
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/workflow-zh-dark.svg">
+  <img src="docs/assets/workflow-zh-light.svg" width="100%" alt="模力方舟按需 GPU 容器建机、远程微调与销毁闭环">
+</picture>
 
-# 2. 一次性隔离作业（建机 -> SFTP 上传校验 -> SSH 执行 -> 拉回指定文件并核验 SHA-256 -> 自动关机销毁）
-python -B -X utf8 moark.py run \
-  --zone metax --model 25 --vram 16 --max-rate 2.5 \
-  --src stage_dir \
-  --cmd "python3 -u train.py 2>&1 | tee train.log" \
-  --fetch train.log metrics.json adapter.tar.gz \
-  --out result_dir --timeout 1800
+1. **默认沐曦免反复选型**：未指定机型时默认拉起沐曦 C550 16GB 按需容器与兼容的 `maca-pytorch` 镜像，绕开不兼容镜像导致的 400 建机报错。
+2. **跨平台加密 SSH/SFTP 执行**：Windows 下通过 DPAPI 加密临时 SSH 凭据，macOS/Linux 自动降级为用户私有 `0600` 权限目录，无需明文落盘。
+3. **回收权重并立即销毁**：SFTP 拉回 `adapter.tar.gz` 与指标回执后立刻执行 `delete` 并二次查询确认运行中实例归零（`instances: 0`）。
 
-# 3. 异常排查后手动停机/销毁
-python -B -X utf8 moark.py stop <instance_id>
-python -B -X utf8 moark.py delete <instance_id> --confirmed
-```
+## 核心文件与配套生态
 
-## 计费与安全约束
+- **moark.py / requirements.txt** · 跨平台按需 GPU 容器 CLI  
+  覆盖机型查询、建机、SSH 执行、SFTP 上传下载、关机重启与销毁校验（仅依赖 `requests` 与 `paramiko`，只读查询按需延迟加载 `paramiko`）。
+- **train.py / sample.txt** · 最小 GPU 训练样例  
+  用于低成本冒烟验证沐曦容器建机、SFTP 传数、运行与销毁全流程。
+- **docs/** · [API 与生命周期文档](docs/index.md)  
+  按动作拆分的建机、文件传输、端口映射、SSH 与销毁参考手册。
+- **同系列配套仓库** · [wish-llm-train](https://github.com/yuxuan6426/wish-llm-train) · [modelscope-compute](https://github.com/yuxuan6426/modelscope-compute) · [inkstone-compute](https://github.com/yuxuan6426/inkstone-compute)  
+  三套算力技能共同组成三平台一句话训练与微调闭环。
 
-- 按量容器开机按分钟计费，创建时预冻结 1 小时额度；禁止在断网或异常中断后未先查 `moark.py list` 就重复创建。
-- `metax` 曦云 C550 16GB 切分卡建议使用默认 PyTorch (`maca-pytorch`) 镜像；严禁将 `MOARK_API_KEY` 传入云端容器。
+## 许可协议
+
+基于 [MIT License](LICENSE) 开源。
