@@ -47,6 +47,8 @@ python moark.py list
   按动作拆分的建机、文件传输、端口映射、SSH 与销毁参考手册。
 - **同系列配套仓库** · [wish-llm-train](https://github.com/yuxuan6426/wish-llm-train) · [modelscope-compute](https://github.com/yuxuan6426/modelscope-compute) · [inkstone-compute](https://github.com/yuxuan6426/inkstone-compute)  
   三套算力技能共同组成三平台一句话训练与微调闭环。
+- **ASC 2.0 细胞最佳实践** · [生生 · Eve of RSI](https://github.com/yuxuan6426/eve-of-rsi) · [细胞封装快照](https://github.com/yuxuan6426/eve-of-rsi/tree/workspace-showcase/showcase-suites/moark-compute)  
+  已收录进 `workspace-showcase` 16 细胞参考工作区，支持跨宿主薄入口、壳层 Hook 自愈与无损历史压缩。
 
 ## 许可协议
 
