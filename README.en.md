@@ -27,12 +27,14 @@
 
 ## Why Use It? Four Concrete Benefits
 
-| The Pain You Hit Today | How `moark-compute` Solves It | What You Gain Immediately |
-| :--- | :--- | :--- |
-| **1. Trial-and-error web console image 400 errors** | Defaults to verified MetaX C550 16GB + compatible `maca-pytorch` image | **One-command launch**: skip repetitive hardware/image picking |
-| **2. Hourly GPU containers left alive overnight** | Automatically runs `delete` after SFTP retrieval and re-queries `instances: 0` | **Zero idle spend**: 4 full Qwen2.5 LoRA runs completed for ~1.42 CNY total |
-| **3. Plaintext SSH credentials left on disk** | Protects ephemeral SSH passwords via Windows DPAPI or POSIX `0600` directories | **Clean secret hygiene**: reads `MOARK_API_KEY` from env only, never written to files |
-| **4. Heavy SDK bloat for simple status checks** | Depends only on `requests` + lazy-loaded `paramiko` | **Fast read-only probes**: inspect running containers with `python moark.py list` at zero cost |
+- **1. Trial-and-error web console image 400 errors → One-command launch**
+  Defaults to verified MetaX C550 16GB + compatible `maca-pytorch` image so you skip repetitive hardware and image picking.
+- **2. Hourly GPU containers left alive overnight → Zero idle spend**
+  Automatically runs `delete` after SFTP retrieval and re-queries `instances: 0`—4 full Qwen2.5 LoRA runs completed for ~1.42 CNY total.
+- **3. Plaintext SSH credentials left on disk → Clean secret hygiene**
+  Protects ephemeral SSH passwords via Windows DPAPI or POSIX `0600` directories while reading `MOARK_API_KEY` from env only.
+- **4. Heavy SDK bloat for simple status checks → Fast read-only probes**
+  Depends only on `requests` + lazy-loaded `paramiko`, letting `python moark.py list` inspect active containers at zero cost.
 
 ## AI-Native One-Click Entry (Paste into Any Coding Agent)
 
@@ -78,12 +80,10 @@ python moark.py list
 
 ## Documentation & Ecosystem
 
-| Path / Repo | Scope |
-| :--- | :--- |
-| [SKILL.md](SKILL.md) · [docs/index.md](docs/index.md) | Skill contract and modular guides for create, SSH, SFTP, ports & delete |
-| [moark.py](moark.py) · [train.py](train.py) · [requirements.txt](requirements.txt) | Portable CLI, minimal smoke job & dependency lock |
-| **Companion Suite** | [wish-llm-train](https://github.com/yuxuan6426/wish-llm-train) · [modelscope-compute](https://github.com/yuxuan6426/modelscope-compute) · [inkstone-compute](https://github.com/yuxuan6426/inkstone-compute) |
-| **ASC 2.0 Cell Showcase** | [ShengSheng · Eve of RSI (v2.2)](https://github.com/yuxuan6426/eve-of-rsi) · [`workspace-showcase` Cell Snapshot](https://github.com/yuxuan6426/eve-of-rsi/tree/workspace-showcase/showcase-suites/moark-compute) |
+- **[SKILL.md](SKILL.md)** · **[docs/index.md](docs/index.md)** — Skill contract and modular guides for create, SSH, SFTP, ports & delete
+- **[moark.py](moark.py)** · **[train.py](train.py)** · **[requirements.txt](requirements.txt)** — Portable CLI, minimal smoke job & dependency lock
+- **Companion Suite** — [wish-llm-train](https://github.com/yuxuan6426/wish-llm-train) · [modelscope-compute](https://github.com/yuxuan6426/modelscope-compute) · [inkstone-compute](https://github.com/yuxuan6426/inkstone-compute)
+- **ASC 2.0 Cell Showcase** — [ShengSheng · Eve of RSI (v2.2)](https://github.com/yuxuan6426/eve-of-rsi) · [`workspace-showcase` Cell Snapshot](https://github.com/yuxuan6426/eve-of-rsi/tree/workspace-showcase/showcase-suites/moark-compute)
 
 ## License
 

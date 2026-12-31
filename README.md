@@ -27,12 +27,14 @@
 
 ## 为什么要用它？你能直接获得的 4 个好处
 
-| 你正在被折磨的问题 | `moark-compute` 怎么解决 | 用了之后带来的实际好处 |
-| :--- | :--- | :--- |
-| **1. 控制台手动选机型/镜像频繁 400 报错** | 未指定机型时默认拉起沐曦 C550 16GB 与已验证兼容的 `maca-pytorch` 镜像 | **一句话建机即通**：告别盲试镜像与选型反复确认 |
-| **2. 半夜训完忘关机，按小时余额被扣穿** | SFTP 回收权重与指标后立刻执行 `delete` 并二次查询核验 `instances: 0` | **训完即毁、零空转计费**：4 次 Qwen2.5 LoRA 总计仅消耗约 `1.42 元`代金券 |
-| **3. 临时 SSH 密码明文落盘有泄露风险** | Windows 用 DPAPI 加密保护临时凭据，macOS/Linux 自动降级为用户私有 `0600` 目录 | **跨平台安全免明文**：API Key 仅读环境变量，绝不写入仓库 |
-| **4. 查一下列表还得装一堆重依赖** | 仅需 `requests` 与 `paramiko`，且只读查询按需延迟加载 `paramiko` | **轻量极速体检**：`python moark.py list` 零计费秒查账户与运行实例 |
+- **1. 控制台手动选机型/镜像频繁 400 报错 → 一句话建机即通**
+  未指定机型时默认拉起沐曦 C550 16GB 与已验证兼容的 `maca-pytorch` 镜像，告别盲试镜像与反复选型。
+- **2. 半夜训完忘关机，按小时余额被扣穿 → 训完即毁、零空转计费**
+  SFTP 回收权重与指标后立刻执行 `delete` 并二次查询核验 `instances: 0`，4 次 Qwen2.5 LoRA 总计仅消耗约 `1.42 元`代金券。
+- **3. 临时 SSH 密码明文落盘有泄露风险 → 跨平台安全免明文**
+  Windows 用 DPAPI 加密保护临时凭据，macOS/Linux 自动降级为用户私有 `0600` 目录，API Key 仅读环境变量不写入仓库。
+- **4. 查一下列表还得装一堆重依赖 → 轻量极速体检**
+  仅需 `requests` 与按需延迟加载的 `paramiko`，`python moark.py list` 零计费秒查账户与运行实例。
 
 ## AI-Native 一键接入（复制给任意 Coding Agent）
 
@@ -78,12 +80,10 @@ python moark.py list
 
 ## 文档导航与生态联动
 
-| 路径 / 仓库 | 说明 |
-| :--- | :--- |
-| [SKILL.md](SKILL.md) · [docs/index.md](docs/index.md) | 技能触发规则及建机、文件传输、端口、SSH 与销毁动作参考 |
-| [moark.py](moark.py) · [train.py](train.py) · [requirements.txt](requirements.txt) | 跨平台 CLI、最小 GPU 冒烟样例与依赖声明 |
-| **同系列三云算力仓库** | [wish-llm-train](https://github.com/yuxuan6426/wish-llm-train) · [modelscope-compute](https://github.com/yuxuan6426/modelscope-compute) · [inkstone-compute](https://github.com/yuxuan6426/inkstone-compute) |
-| **ASC 2.0 细胞最佳实践** | [生生 · Eve of RSI (v2.2)](https://github.com/yuxuan6426/eve-of-rsi) · [`workspace-showcase` 封装快照](https://github.com/yuxuan6426/eve-of-rsi/tree/workspace-showcase/showcase-suites/moark-compute) |
+- **[SKILL.md](SKILL.md)** · **[docs/index.md](docs/index.md)** — 技能触发规则及建机、文件传输、端口、SSH 与销毁动作参考
+- **[moark.py](moark.py)** · **[train.py](train.py)** · **[requirements.txt](requirements.txt)** — 跨平台 CLI、最小 GPU 冒烟样例与依赖声明
+- **同系列三云算力仓库** — [wish-llm-train](https://github.com/yuxuan6426/wish-llm-train) · [modelscope-compute](https://github.com/yuxuan6426/modelscope-compute) · [inkstone-compute](https://github.com/yuxuan6426/inkstone-compute)
+- **ASC 2.0 细胞最佳实践** — [生生 · Eve of RSI (v2.2)](https://github.com/yuxuan6426/eve-of-rsi) · [`workspace-showcase` 封装快照](https://github.com/yuxuan6426/eve-of-rsi/tree/workspace-showcase/showcase-suites/moark-compute)
 
 ## 开源协议
 
