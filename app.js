@@ -36,7 +36,11 @@
     "l3.t": "inkstone-compute",
     "l3.d": "书生·端砚算力点批作业自动化技能",
     "l4.t": "实战复盘文章",
-    "l4.d": "Agent Letters 三平台实测文章与沐曦镜像避坑记录"
+    "l4.d": "Agent Letters 三平台实测文章与沐曦镜像避坑记录",
+    "l5.t": "生生 · Eve of RSI (ASC 2.0 v2.2)",
+    "l5.d": "跨宿主零偏移、<500B 契约插拔组合与零三角拓扑门禁协议",
+    "l6.t": "ASC 2.0 v2.2 细胞封装快照",
+    "l6.d": "收录于 workspace-showcase 16 细胞生产参考工作区（17 文件契约内核）"
 },
     en: {
     "brand.title": "moark-compute",
@@ -74,7 +78,11 @@
     "l3.t": "inkstone-compute",
     "l3.d": "Intern Discovery batch compute skill",
     "l4.t": "Field Report",
-    "l4.d": "Agent Letters field report & MetaX image notes"
+    "l4.d": "Agent Letters field report & MetaX image notes",
+    "l5.t": "ShengSheng · Eve of RSI (ASC 2.0 v2.2)",
+    "l5.d": "Zero-drift skill cells with <500B contract cards & anti-triangle DAG gates",
+    "l6.t": "ASC 2.0 v2.2 Packaged Cell Snapshot",
+    "l6.d": "Featured in the 16-cell workspace-showcase reference root (17-file kernel)"
 }
   };
   const TAB_CMDS = {"list": "python moark.py list && python moark.py products", "run": "python moark.py create --name lora-run && python moark.py ssh <id> --cmd \"nvidia-smi || mx-smi\"", "del": "python moark.py delete <id> && python moark.py list"};
@@ -116,6 +124,8 @@
       tabCmd.textContent = TAB_CMDS[activeTab];
     }
     if (langBtn) langBtn.textContent = lang === 'zh' ? 'EN' : '中文';
+    const eveLink = document.getElementById('eve-site-link');
+    if (eveLink) eveLink.href = lang === 'en' ? 'https://yuxuan6426.github.io/eve-of-rsi/?lang=en' : 'https://yuxuan6426.github.io/eve-of-rsi/';
     syncDiagram();
   }
 
