@@ -22,8 +22,6 @@ _dep = os.environ.get("MOARK_DEPS")
 if _dep and Path(_dep).is_dir() and _dep not in sys.path:
     sys.path.append(_dep)
 
-import requests
-
 HOME = (
     Path(os.environ.get("LOCALAPPDATA", str(Path.home()))) / "moark-compute"
     if sys.platform == "win32"
@@ -51,6 +49,7 @@ def key() -> str:
 
 
 def api(path: str, body=None, **params):
+    import requests
     with requests.Session() as client:
         client.trust_env = False
         r = client.request(
